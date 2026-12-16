@@ -21,7 +21,7 @@ const font = "font-['Rethink_Sans',sans-serif]";
 const styles = {
   title: `${font} font-medium text-[22px] leading-[1.3] tracking-[-0.22px] md:text-[36px] md:leading-[1.2] md:tracking-[-0.36px] text-[#070b16] text-balance`,
   heading: `${font} mt-5 font-semibold text-[22px] tracking-[-0.22px] leading-[1.2] text-[#070b16]`,
-  paragraph: `${font} font-normal text-[17px] tracking-[-0.17px] leading-[1.5] text-[#070b16] whitespace-pre-line`,
+  paragraph: `${font} font-normal text-[17px] tracking-[-0.17px] leading-[1.4] text-[#070b16] whitespace-pre-line`,
   // Same text style as the sidebar's footer links, without the underline
   date: `${font} font-normal text-[12px] md:text-[14px] leading-[1.2] text-[#737373]`,
 };

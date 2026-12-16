@@ -1,14 +1,13 @@
 import imgLogo from "../../imports/logo.png";
 
 const CONTENTS = [
-  { label: "Brand Strategy", num: "01", id: "brand-strategy" },
-  { label: "Logo", num: "02", id: "logo" },
-  { label: "Typography", num: "03", id: "typography" },
-  { label: "Color", num: "04", id: "color" },
-  { label: "The Module", num: "05", id: "the-module" },
-  { label: "The Grid", num: "06", id: "the-grid" },
-  { label: "Imagery", num: "07", id: "imagery" },
-  { label: "Illustrations", num: "08", id: "illustrations" },
+  { label: "Logo", num: "01", id: "logo" },
+  { label: "Typography", num: "02", id: "typography" },
+  { label: "Color", num: "03", id: "color" },
+  { label: "The Module", num: "04", id: "the-module" },
+  { label: "The Grid", num: "05", id: "the-grid" },
+  { label: "Imagery", num: "06", id: "imagery" },
+  { label: "Illustrations", num: "07", id: "illustrations" },
 ];
 
 const RELATED_LINKS = [

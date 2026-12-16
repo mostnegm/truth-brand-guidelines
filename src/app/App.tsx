@@ -1,8 +1,6 @@
-import { useRef, useEffect, useState } from "react";
-import imgHeroAnimation from "../imports/hero-animation.gif";
+import { useEffect } from "react";
 import Sidebar from "./components/Sidebar";
 import svgPaths from "../imports/Desktop/svg-zu55n1rr92";
-import imgImg from "../imports/Desktop/8bf3bf08c81e69de97e14bc2f02da3f49d07177d.png";
 import imgImage1 from "../imports/Desktop/5b5894cc32643b9135aefbb77817117174c69bac.png";
 import imgImage2 from "../imports/Desktop/869fe559c7ca2d58d17aac5d43beeefe9dea87c8.png";
 import imgImage3 from "../imports/Desktop/52148539d95e27c315e4049bab7e73ee3e8ff33a.png";
@@ -11,22 +9,26 @@ import imgImage5 from "../imports/Desktop/41d58d5457ef271003d933020b8c5dbe05f66f
 import imgImage6 from "../imports/Desktop/5b7b2b0f1035fdb2e2eb52074d79850214f4aec8.png";
 import imgImage7 from "../imports/Desktop/d1cb64319fcaa2019811287862fbb275617182f7.png";
 import imgImage8 from "../imports/Desktop/c4f5b8835ef888af539d9a8a165ede41a9b7a105.png";
+import LogoSection from "./components/LogoSection";
+import ModuleSection from "./components/ModuleSection";
+import Hero from "./components/Hero";
+import LottiePlayer from "./components/LottiePlayer";
+// ?url: the animation file is served on its own and fetched when it comes into view, not bundled into the page script.
+import gridLottie from "../imports/grid_lottie.json?url";
+import { Sub, Subs, subheading, textColumn } from "./components/Guideline";
 
 // Temporarily shown as "[to be updated]". Remove an id to bring its section back.
-const HIDDEN_SECTIONS = new Set(["brand-strategy", "the-module", "the-grid", "imagery", "illustrations"]);
+const HIDDEN_SECTIONS = new Set<string>(["imagery", "illustrations"]);
 
 function PlaceholderSection({ id, num, title }: { id: string; num: string; title: string }) {
   return (
     <section id={id} className="border-t border-[rgba(0,0,0,0.1)] px-5 py-8 md:px-8 md:py-8 lg:px-8 lg:pb-[120px]">
       <div className="flex flex-col gap-3 md:flex-row md:gap-8">
         <div className="md:flex-1">
-          <h2 className="font-['Rethink_Sans',sans-serif] font-medium text-[60px] tracking-[-0.6px] leading-[1.1]">
-            <span className="text-[#155ee7]">{num}</span>
-            <span className="text-[#070b16]">  {title}</span>
-          </h2>
+          <h2 className={subheading}>{title}</h2>
         </div>
         <div className="md:flex-1">
-          <p className="font-['Rethink_Sans',sans-serif] font-normal text-[15px] tracking-[-0.15px] text-[#575757] leading-[1.2]">
+          <p className="font-['Rethink_Sans',sans-serif] font-normal text-[15px] tracking-[-0.15px] text-[#575757] leading-[1.3]">
             [to be updated]
           </p>
         </div>
@@ -36,8 +38,6 @@ function PlaceholderSection({ id, num, title }: { id: string; num: string; title
 }
 
 export default function App() {
-  const gridVizRef = useRef<HTMLDivElement>(null);
-  const [gridVizWidth, setGridVizWidth] = useState(0);
 
   // Arriving from another page with a section in the URL (e.g. /#color).
   useEffect(() => {
@@ -45,13 +45,6 @@ export default function App() {
     if (id) document.getElementById(id)?.scrollIntoView();
   }, []);
 
-  useEffect(() => {
-    const el = gridVizRef.current;
-    if (!el) return;
-    const observer = new ResizeObserver(() => setGridVizWidth(el.offsetWidth));
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <div className="flex min-h-screen bg-white">
@@ -59,136 +52,79 @@ export default function App() {
 
       {/* Main Content */}
       <main className="flex-1 lg:ml-[280px]">
-        {/* Hero */}
-        <section className="bg-white h-[262px] md:h-[540px] w-full flex items-center justify-center">
-          <img alt="Hero animation" className="max-w-[205px] max-h-[207px]" src={imgHeroAnimation} />
-        </section>
+        <Hero />
 
-        {/* Table of Contents */}
-        <section className="border-t border-[rgba(0,0,0,0.1)] px-5 py-8 md:px-8 md:py-8 lg:px-8 lg:py-8">
-          <div className="flex flex-col gap-8 md:flex-row md:gap-8">
-            <h2 className="font-['Rethink_Sans',sans-serif] font-medium text-[30px] tracking-[-0.6px] leading-[1.2] md:flex-1">
-              Contents
-            </h2>
-            <ol className="flex flex-col gap-[10px] md:flex-1">
-              {[
-                { label: "Brand Strategy", num: "01" },
-                { label: "Logo", num: "02" },
-                { label: "Typography", num: "03" },
-                { label: "Color", num: "04" },
-                { label: "The Module", num: "05" },
-                { label: "The Grid", num: "06" },
-                { label: "Imagery", num: "07" },
-                { label: "Illustrations", num: "08" },
-              ].map((item) => (
-                <li key={item.num} className="flex items-start gap-2 font-['Rethink_Sans',sans-serif] font-medium text-[30px] tracking-[-0.6px]">
-                  <span className="text-[#575757] leading-[1.2]">{item.num}</span>
-                  <span className="text-[#070b16] leading-[1.2]">{item.label}</span>
-                </li>
-              ))}
-            </ol>
+        {/* Introduction: an opening statement, without a section title */}
+        <section id="introduction" className="px-5 py-8 md:px-8 md:py-8 lg:px-8 lg:pb-[120px]">
+          {/* Larger ink text across the full content width, like an opening statement */}
+          <div className="flex flex-col gap-6 font-['Rethink_Sans',sans-serif] font-normal text-[20px] leading-[1.3] tracking-[-0.2px] text-[#070b16] md:text-[24px] md:tracking-[-0.24px] xl:text-[30px] xl:tracking-[-0.3px]">
+            <p>
+              Saheeh is an Arabic newsroom built on verification. We check the claims and statements that circulate in public life and publish clear verdicts with our sources. We also report the news, publish reports and videos, and run investigations.
+            </p>
+            <p>
+              These guidelines set out the parts that make Saheeh recognizable: the logo, typography, color, the Module and the Grid. They show how each one works and how to use it.
+            </p>
           </div>
         </section>
-
-        {/* Brand Strategy */}
-        {HIDDEN_SECTIONS.has("brand-strategy") ? (
-          <PlaceholderSection id="brand-strategy" num="01" title="Brand Strategy" />
-        ) : (
-        <section id="brand-strategy" className="border-t border-[rgba(0,0,0,0.1)] px-5 py-8 md:px-8 md:py-[88px] lg:px-8 lg:py-8 lg:pb-[120px]">
-          <div className="flex flex-col gap-3 md:flex-row md:gap-8">
-            <div className="md:flex-1">
-              <h2 className="font-['Rethink_Sans',sans-serif] font-medium text-[60px] tracking-[-0.6px] leading-[1.1] whitespace-pre-wrap">
-                <span className="text-[#155ee7]">01</span>
-                <span className="text-[#070b16]">  Brand Strategy</span>
-              </h2>
-            </div>
-            <div className="flex flex-col gap-8 md:flex-1">
-              <p className="font-['Rethink_Sans',sans-serif] font-normal text-[15px] tracking-[-0.15px] text-[#575757] leading-[1.2]">
-                Saheeh operates in a landscape where information is infinite and attention is fragmented. The visual identity does one thing: move people through complexity — fast, without confusion, without noise.
-              </p>
-              <div className="bg-[rgba(0,0,0,0.1)] w-full aspect-[860/888]" />
-              <p className="font-['Rethink_Sans',sans-serif] font-normal text-[15px] tracking-[-0.15px] text-[#575757] leading-[1.2]">
-                To navigate without noise, function is a design discipline. No ornament without purpose. The system orients the reader, not impresses them — and gains power through constraint. That means no decoration that signals urgency without earning it, no multiple signals fighting for the same attention, and no imagery used as emotion management.
-              </p>
-            </div>
-          </div>
-        </section>
-        )}
 
         {/* Logo */}
-        <section id="logo" className="border-t border-[rgba(0,0,0,0.1)] px-5 py-8 md:px-8 md:py-8 lg:px-8 lg:pb-[120px]">
-          <div className="flex flex-col gap-8">
-            {/* Header */}
-            <div className="flex flex-col gap-3 md:flex-row md:gap-8">
-              <div className="md:flex-1">
-                <h2 className="font-['Rethink_Sans',sans-serif] font-medium text-[60px] tracking-[-0.6px] leading-[1.1]">
-                  <span className="text-[#155ee7]">02</span>
-                  <span className="text-[#070b16]">  Logo</span>
-                </h2>
-              </div>
-              <div className="md:flex-1">
-                <p className="font-['Rethink_Sans',sans-serif] font-normal text-[15px] tracking-[-0.15px] text-[#575757] leading-[1.2]">
-                  [to be updated]
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
+        <LogoSection />
 
         {/* Typography */}
         <section id="typography" className="border-t border-[rgba(0,0,0,0.1)] px-5 py-8 md:px-8 md:py-8 lg:px-8 lg:pb-[120px]">
           <div className="flex flex-col gap-8">
-            {/* Header */}
-            <div className="pb-10">
-              <h2 className="font-['Rethink_Sans',sans-serif] font-medium text-[60px] tracking-[-0.6px] leading-[1.1]">
-                <span className="text-[#155ee7]">03</span>
-                <span className="text-[#070b16]">  Typography</span>
-              </h2>
-            </div>
-
-            {/* Typefaces */}
-            <div className="grid grid-cols-1 gap-16 2xl:grid-cols-2">
-              {[
+            <Subs>
+            {/* Each typeface, followed by its text styles */}
+            {(() => {
+              const faces = [
                 {
-                  role: "Primary Typeface",
+                  role: "Primary typeface",
                   name: "Alyamama",
                   desc: "Alyamama carries the journalism and editorial voice. It is used for titles, headlines, quotes, body text and excerpts.",
-                  specimen: "font-['Alyamama',sans-serif] font-normal text-[40px] md:text-[60px] 2xl:text-[40px] min-[118.75rem]:text-[54px] gap-6",
+                  // Sized to the column so the widest line (the punctuation, 13.16 × the font size) always
+                  // fits on one line, up to the 60px design size. Gaps scale with the type.
+                  specimen: "font-['Alyamama',sans-serif] font-normal text-[min(60px,7.3cqw)] gap-[0.4em]",
                 },
                 {
-                  role: "Secondary Typeface",
+                  role: "Secondary typeface",
                   name: "Alexandria",
                   desc: "Alexandria carries the interface and the metadata. It is used for navigation, tags, buttons, dates, bylines and credits.",
-                  specimen: "font-['Alexandria',sans-serif] font-light text-[37px] md:text-[55px] 2xl:text-[37px] min-[118.75rem]:text-[50px] gap-[34px]",
+                  // Widest line 14.27 × the font size; up to the 55px design size.
+                  specimen: "font-['Alexandria',sans-serif] font-light text-[min(55px,6.8cqw)] gap-[0.62em]",
                 },
               ].map((face) => (
-                <div key={face.name} className="flex flex-col gap-12 min-w-0">
-                  <div className="flex flex-col gap-6 font-['Rethink_Sans',sans-serif] text-[15px] leading-[1.2]">
-                    <p className="font-medium tracking-[-0.3px] text-[#070b16]">
+                <Sub
+                  key={face.name}
+                  layout="full"
+                  eyebrow="Typography"
+                  title={
+                    <>
                       {face.role} (
-                      <a
-                        href={`https://fonts.google.com/specimen/${face.name}`}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-[#155ee7] underline"
-                      >
+                      <a href={`https://fonts.google.com/specimen/${face.name}`} target="_blank" rel="noreferrer" className="text-[#155ee7] underline">
                         {face.name}
                       </a>
                       )
-                    </p>
-                    <p className="font-normal tracking-[-0.15px] text-[#575757]">{face.desc}</p>
+                    </>
+                  }
+                  text={face.desc}
+                >
+                  {/* Fixed line breaks at every width: the alphabet in two lines (ص | ض), then digits,
+                      then punctuation. Lines never wrap; the type scales with the column instead. */}
+                  <div className="@container">
+                    <div className={`flex flex-col ${face.specimen} tracking-[-0.02em] leading-[1.3] text-right text-[#070b16] whitespace-nowrap`}>
+                      <p dir="auto">
+                        أ ب ت ث ج ح خ د ذ ر ز س ش ص
+                        <br />
+                        ض ط ظ ع غ ف ق ك ل م ن ه و ي
+                      </p>
+                      <p dir="auto">0 1 2 3 4 5 6 7 8 9</p>
+                      <p dir="auto">{`. , : ; ! ? ' " ( ) [ ] / - * & @ # % + = $ €`}</p>
+                    </div>
                   </div>
-                  <div className={`flex flex-col ${face.specimen} tracking-[-1.2px] leading-[1.3] text-right text-[#070b16]`}>
-                    <p dir="auto">أ ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي</p>
-                    <p dir="auto">0 1 2 3 4 5 6 7 8 9</p>
-                    <p dir="auto">{`. , : ; ! ? ' " ( ) [ ] / - * & @ # % + = $ €`}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
+                </Sub>
+              ));
 
-            {/* Text Styles */}
-            {[
+            const styles = [
               {
                 name: "Alyamama",
                 font: "font-['Alyamama',sans-serif]",
@@ -305,15 +241,7 @@ export default function App() {
                 ],
               },
             ].map((group) => (
-              <div key={group.name} className="flex flex-col gap-10 pt-10">
-                <div className="flex flex-col gap-5 md:w-1/2">
-                  <h3 className="font-['Rethink_Sans',sans-serif] font-semibold text-[22px] tracking-[-0.22px] leading-[1.2]">
-                    {group.name}
-                  </h3>
-                  <p className="font-['Rethink_Sans',sans-serif] font-normal text-[15px] tracking-[-0.15px] text-[#575757] leading-[1.2]">
-                    {group.desc}
-                  </p>
-                </div>
+              <Sub key={`${group.name}-styles`} layout="full" eyebrow="Typography" title={`${group.name} text styles`} text={group.desc}>
                 <div className="flex flex-col">
                   {group.styles.map((style) => (
                     <div
@@ -326,7 +254,7 @@ export default function App() {
                         <p className="text-[15px] tracking-[-0.3px] text-[#070b16]">{style.name}</p>
                         <p className="text-[13px] tracking-[-0.13px] text-[#575757]">{style.spec}</p>
                       </div>
-                      <div className="flex-1 min-w-0 font-['Rethink_Sans',sans-serif] font-normal text-[15px] tracking-[-0.15px] text-[#575757] leading-[1.2]">
+                      <div className="flex-1 min-w-0 font-['Rethink_Sans',sans-serif] font-normal text-[15px] tracking-[-0.15px] text-[#575757] leading-[1.3]">
                         {style.uses.map((use) => (
                           <p key={use}>{use}</p>
                         ))}
@@ -337,31 +265,20 @@ export default function App() {
                     </div>
                   ))}
                 </div>
-              </div>
-            ))}
+              </Sub>
+            ));
+
+            return [faces[0], styles[0], faces[1], styles[1]];
+            })()}
+            </Subs>
           </div>
         </section>
 
         {/* Color */}
-        <section id="color" className="border-t border-[rgba(0,0,0,0.1)] px-5 py-8 md:px-8 md:py-8 lg:px-8">
+        <section id="color" className="border-t border-[rgba(0,0,0,0.1)] px-5 py-8 md:px-8 md:py-8 lg:px-8 lg:pb-[120px]">
           <div className="flex flex-col gap-8">
-            {/* Header */}
-            <div className="flex flex-col gap-3 md:flex-row md:gap-8">
-              <div className="md:flex-1">
-                <h2 className="font-['Rethink_Sans',sans-serif] font-medium text-[60px] tracking-[-0.6px] leading-[1.1]">
-                  <span className="text-[#155ee7]">04</span>
-                  <span className="text-[#070b16]">  Color</span>
-                </h2>
-              </div>
-              <div className="md:flex-1">
-                <p className="font-['Rethink_Sans',sans-serif] font-normal text-[15px] tracking-[-0.15px] text-[#575757] leading-[1.2]">
-                  Saheeh runs on one blue, one near-black ink, a cool-white page color and one orange reserved for fact-check verdicts. Light blue tints carry surfaces, tags and grid lines; neutrals carry secondary text and type tags. One token carries its own 10% opacity: apply it as defined.
-                </p>
-              </div>
-            </div>
-
-            {/* Color Palettes */}
-            <div className="grid grid-cols-1 gap-12 pt-10 md:grid-cols-2 min-[112.5rem]:grid-cols-[1fr_auto_1fr] min-[112.5rem]:gap-16">
+            {/* Color palettes: one subsection each, swatches beside the text from 1024px */}
+            <Subs>
               {[
                 {
                   title: "Primary",
@@ -382,30 +299,30 @@ export default function App() {
                     { token: "neutrals/800", hex: "#E0E4E9", bg: "bg-[#e0e4e9]", use: "Type tag background." },
                   ],
                 },
-              ].map((palette, i) => (
-                <div key={palette.title} className={`flex flex-col gap-6 min-w-0 ${i === 1 ? "min-[112.5rem]:order-3" : ""}`}>
-                  <h3 className="font-['Rethink_Sans',sans-serif] font-semibold text-[22px] tracking-[-0.22px] leading-[1.2]">
-                    {palette.title}
-                  </h3>
-                  {palette.colors.map((color) => (
-                    <div key={color.token} className="flex items-start gap-4">
-                      <div className={`${color.bg} size-16 shrink-0 rounded-full`} />
-                      <div className="flex flex-col gap-[6px] min-w-0 font-['Rethink_Sans',sans-serif] leading-[1.2]">
-                        <p className="font-medium text-[13px] tracking-[-0.13px] text-[#070b16]">
-                          {color.token} · {color.hex}
-                        </p>
-                        <p className="font-normal text-[15px] tracking-[-0.15px] text-[#575757]">{color.use}</p>
+              ].map((palette) => (
+                <Sub key={palette.title} eyebrow="Color" title={palette.title}>
+                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                    {palette.colors.map((color) => (
+                      <div key={color.token} className="flex items-start gap-4">
+                        <div className={`${color.bg} size-16 shrink-0 rounded-full`} />
+                        <div className="flex flex-col gap-[6px] min-w-0 font-['Rethink_Sans',sans-serif] leading-[1.2]">
+                          <p className="font-medium text-[13px] tracking-[-0.13px] text-[#070b16]">
+                            {color.token} · {color.hex}
+                          </p>
+                          <p className="font-normal text-[15px] tracking-[-0.15px] text-[#575757] leading-[1.3]">{color.use}</p>
+                        </div>
                       </div>
-                    </div>
-                  ))}
-                </div>
+                    ))}
+                  </div>
+                </Sub>
               ))}
 
               {/* Tints and Shadows */}
-              <div className="flex flex-col gap-6 min-w-0 md:col-span-2 min-[112.5rem]:col-span-1 min-[112.5rem]:order-2 min-[112.5rem]:max-w-[584px]">
-                <h3 className="font-['Rethink_Sans',sans-serif] font-semibold text-[22px] tracking-[-0.22px] leading-[1.2]">
-                  Tints and Shadows
-                </h3>
+              <Sub
+                eyebrow="Color"
+                title="Tints and Shadows"
+                text="Tints and shadows are a complete scale of lighter and darker steps of our primary blue. They hold up the structure around the content."
+              >
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                   {[
                     [
@@ -433,157 +350,91 @@ export default function App() {
                     </div>
                   ))}
                 </div>
-                <p className="pt-3 font-['Rethink_Sans',sans-serif] font-normal text-[15px] tracking-[-0.15px] text-[#575757] leading-[1.2]">
-                  *Tints and shadows are a complete scale of lighter and darker steps of our primary blue. They hold up the structure around the content.
-                </p>
-              </div>
-            </div>
+              </Sub>
+            </Subs>
           </div>
         </section>
 
         {/* The Module */}
-        {HIDDEN_SECTIONS.has("the-module") ? (
-          <PlaceholderSection id="the-module" num="05" title="The Module" />
-        ) : (
-        <section id="the-module" className="border-t border-[rgba(0,0,0,0.1)] px-5 py-8 md:px-8 md:py-8 lg:px-8 lg:pb-[120px]">
-          <div className="flex flex-col gap-8">
-            <div className="flex flex-col gap-8 pb-8 md:flex-row md:gap-8">
-              <div className="md:flex-1">
-                <h2 className="font-['Rethink_Sans',sans-serif] font-medium text-[60px] tracking-[-0.6px] leading-[1.1]">
-                  <span className="text-[#155ee7]">05</span>
-                  <span className="text-[#070b16]">  The Module</span>
-                </h2>
-              </div>
-              <div className="md:flex-1">
-                <p className="font-['Rethink_Sans',sans-serif] font-normal text-[15px] tracking-[-0.15px] text-[#575757] leading-[1.2] whitespace-pre-wrap">
-                  Every piece of content — a statement, a fake news verdict, a news story — is called a module. A unit of information with a fixed structure, always assembled from the same components. Only the content changes.
-                  <br />
-                  A module carries two pieces of information: what kind of content it is, and what the verdict is. These are represented by two cards.
-                  <br /><br />
-                  The type card identifies the content: Statement, Fake News, or News Story. It is always the same color. It does not change.
-                  <br /><br />
-                  The verdict card carries the judgment. Its background color is the verdict. Nothing else changes — not the typography, not the size, not the position.
-                </p>
-              </div>
-            </div>
-            <img alt="Module system example" className="w-full object-cover" src={imgImg} />
-          </div>
-        </section>
-        )}
+        <ModuleSection />
 
         {/* The Grid */}
         {HIDDEN_SECTIONS.has("the-grid") ? (
-          <PlaceholderSection id="the-grid" num="06" title="The Grid" />
+          <PlaceholderSection id="the-grid" num="05" title="The Grid" />
         ) : (
         <section id="the-grid" className="border-t border-[rgba(0,0,0,0.1)] px-5 py-8 md:px-8 md:py-8 lg:px-8 lg:pb-[120px]">
           <div className="flex flex-col gap-8">
-            <div className="flex flex-col gap-8 pb-8 md:flex-row md:gap-8">
+            <div className="flex flex-col gap-3 md:flex-row md:gap-8">
               <div className="md:flex-1">
-                <h2 className="font-['Rethink_Sans',sans-serif] font-medium text-[60px] tracking-[-0.6px] leading-[1.1]">
-                  <span className="text-[#155ee7]">06</span>
-                  <span className="text-[#070b16]">  The Grid</span>
-                </h2>
+                <h2 className={subheading}>The Grid</h2>
               </div>
               <div className="md:flex-1">
-                <p className="font-['Rethink_Sans',sans-serif] font-normal text-[15px] tracking-[-0.15px] text-[#575757] leading-[1.2]">
-                  The grid is the structural foundation of every Saheeh layout. All elements — margins, spacing, type size, and component placement — are bound to a single base unit of 32px.
+                <p className="font-['Rethink_Sans',sans-serif] font-normal text-[15px] tracking-[-0.15px] text-[#575757] leading-[1.3]">
+                  When the Grid becomes visible, it becomes a coordinate system, and that lets designers build new graphic devices as new functions emerge. It’s one of the core brand elements that make Saheeh look distinctive.
                 </p>
               </div>
             </div>
 
-            {/* CSS dot grid visualization */}
-            {(() => {
-              const rowCount = gridVizWidth >= 768 ? 4 : 6;
-              const colCount = Math.floor(gridVizWidth / 32) + 1;
-              return (
-                <div ref={gridVizRef} className="w-full" style={{ height: rowCount * 32 }}>
-                  <svg width="100%" height="100%">
-                    {Array.from({ length: rowCount }, (_, row) =>
-                      Array.from({ length: colCount }, (_, col) => (
-                        <rect key={`${row}-${col}`} x={col * 32} y={row * 32} width={3} height={3} fill="#155ee7" />
-                      ))
-                    )}
-                  </svg>
-                </div>
-              );
-            })()}
-
-            <p className="font-['Rethink_Sans',sans-serif] font-normal text-[15px] tracking-[-0.15px] text-[#575757] leading-[1.2] md:w-1/2">
-              Margins are always 6.2% of the document width on each side. Column count is calculated, not fixed: subtract both margins from the document width and divide by 32. Round to the nearest whole number. The result will always approximate 29 columns at the reference size of 1080px.
-              <br /><br />
-              Leading values must always be multiples of 32pt, maintaining the baseline grid increment across all formats. The visible dot grid inherits the 32px spacing directly — one dot per grid intersection. Dot size scales between 2px and 4px depending on document size. The spacing interval never changes.
-            </p>
+            {/* The grid, animated (16:9) */}
+            <LottiePlayer src={gridLottie} label="Animation of the Saheeh grid" className="w-full aspect-video" />
           </div>
         </section>
         )}
 
         {/* Imagery */}
         {HIDDEN_SECTIONS.has("imagery") ? (
-          <PlaceholderSection id="imagery" num="07" title="Imagery" />
+          <PlaceholderSection id="imagery" num="06" title="Imagery" />
         ) : (
-        <section id="imagery" className="border-t border-[rgba(0,0,0,0.1)] px-5 py-8 md:px-8 md:py-8 lg:px-8">
+        <section id="imagery" className="border-t border-[rgba(0,0,0,0.1)] px-5 py-8 md:px-8 md:py-8 lg:px-8 lg:pb-[120px]">
           <div className="flex flex-col gap-8">
-            <div className="flex flex-col gap-3 md:flex-row md:gap-8">
-              <div className="md:flex-1">
-                <h2 className="font-['Rethink_Sans',sans-serif] font-medium text-[60px] tracking-[-0.6px] leading-[1.1]">
-                  <span className="text-[#155ee7]">07</span>
-                  <span className="text-[#070b16]">  Imagery</span>
-                </h2>
-              </div>
-              <div className="md:flex-1">
-                <p className="font-['Rethink_Sans',sans-serif] font-normal text-[15px] tracking-[-0.15px] text-[#575757] leading-[1.2]">
-                  Saheeh uses documentary-style photography — real situations, real people in context. Images are always in color, high resolution, and directly relevant to the content they accompany. Preferred images are high contrast, neither too bright nor too dark. Do not use stock imagery, staged photography, or black and white photography.
-                </p>
-              </div>
-            </div>
-
-            {/* Image Grid */}
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 pt-8">
-              {[
-                { img: imgImage1, title: "Lorem ipsum dolor", desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua." },
-                { img: imgImage2, title: "Consectetur adipiscing", desc: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat." },
-                { img: imgImage3, title: "Sed do eiusmod", desc: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur." },
-                { img: imgImage4, title: "Tempor incididunt", desc: "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum." },
-              ].map((item, i) => (
-                <div key={i} className="flex flex-col gap-[10px]">
-                  <img alt={item.title} className="w-full aspect-[1600/1066] object-cover object-center" src={item.img} />
-                  <div className="flex flex-col gap-2 font-['Rethink_Sans',sans-serif] font-medium text-[13px] tracking-[-0.13px] leading-[1.2]">
-                    <p className="text-[#070b16]">{item.title}</p>
-                    <p className="text-[#575757]">{item.desc}</p>
-                  </div>
+            {/* Text on the left, four images in a 2 × 2 grid on the right (from 1280px) */}
+            <Subs>
+              <Sub title="Imagery" text="Saheeh uses documentary-style photography — real situations, real people in context. Images are always in color, high resolution, and directly relevant to the content they accompany. Preferred images are high contrast, neither too bright nor too dark. Do not use stock imagery, staged photography, or black and white photography.">
+                <div className="grid grid-cols-2 gap-4">
+                  {[
+                    { img: imgImage1, title: "Lorem ipsum dolor", desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua." },
+                    { img: imgImage2, title: "Consectetur adipiscing", desc: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat." },
+                    { img: imgImage3, title: "Sed do eiusmod", desc: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur." },
+                    { img: imgImage4, title: "Tempor incididunt", desc: "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum." },
+                  ].map((item, i) => (
+                    <div key={i} className="flex flex-col gap-[10px]">
+                      {/* Cropped to one shape so the four line up */}
+                      <img alt={item.title} className="w-full aspect-[3/2] object-cover object-center" src={item.img} />
+                      <div className="flex flex-col gap-2 font-['Rethink_Sans',sans-serif] font-medium text-[13px] tracking-[-0.13px] leading-[1.2]">
+                        <p className="text-[#070b16]">{item.title}</p>
+                        <p className="text-[#575757]">{item.desc}</p>
+                      </div>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </Sub>
+            </Subs>
           </div>
         </section>
         )}
 
         {/* Illustrations */}
         {HIDDEN_SECTIONS.has("illustrations") ? (
-          <PlaceholderSection id="illustrations" num="08" title="Illustrations" />
+          <PlaceholderSection id="illustrations" num="07" title="Illustrations" />
         ) : (
         <section id="illustrations" className="border-t border-[rgba(0,0,0,0.1)] px-5 py-8 pb-20 md:px-8 md:py-8 md:pb-20 lg:px-8 lg:pb-20">
           <div className="flex flex-col gap-8">
-            <div className="flex flex-col gap-3 md:flex-row md:gap-8">
-              <div className="md:flex-1">
-                <h2 className="font-['Rethink_Sans',sans-serif] font-medium text-[60px] tracking-[-0.6px] leading-[1.1]">
-                  <span className="text-[#155ee7]">08</span>
-                  <span className="text-[#070b16]">  Illustrations</span>
-                </h2>
-              </div>
-              <div className="md:flex-1">
-                <p className="font-['Rethink_Sans',sans-serif] font-normal text-[15px] tracking-[-0.15px] text-[#575757] leading-[1.2]">
-                  Illustrations are used sparingly and purposefully to explain complex concepts or add visual interest where photography would not be appropriate. The style is clean, modern, and directly supportive of the content.
-                </p>
-              </div>
-            </div>
-
-            {/* Illustrations Grid */}
-            <div className="grid grid-cols-2 gap-4 md:grid-cols-4 pt-8">
-              {[imgImage5, imgImage6, imgImage7, imgImage8].map((img, i) => (
-                <img key={i} alt={`Illustration ${i + 1}`} className="w-full object-cover" src={img} />
-              ))}
-            </div>
+            {/* Text on the left, four images in a 2 × 2 grid on the right (from 1280px) */}
+            <Subs>
+              <Sub title="Illustrations" text="Illustrations are used sparingly and purposefully to explain complex concepts or add visual interest where photography would not be appropriate. The style is clean, modern, and directly supportive of the content.">
+                <div className="grid grid-cols-2 gap-4">
+                  {/* Cropped to one shape (3:2, like the photos) so the four line up */}
+                  {[
+                    { img: imgImage5, position: "object-center" },
+                    { img: imgImage6, position: "object-top" }, // tall poster: keep its title at the top
+                    { img: imgImage7, position: "object-center" },
+                    { img: imgImage8, position: "object-center" },
+                  ].map(({ img, position }, i) => (
+                    <img key={i} alt={`Illustration ${i + 1}`} className={`w-full aspect-[3/2] object-cover ${position}`} src={img} />
+                  ))}
+                </div>
+              </Sub>
+            </Subs>
           </div>
         </section>
         )}

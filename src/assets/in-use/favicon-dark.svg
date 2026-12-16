@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="530" viewBox="0 0 1400 530" role="img" aria-label="The Saheeh symbol as a favicon in a dark-mode browser tab">
+  <rect width="1400" height="530" fill="#E0E4E9"/>
+  <clipPath id="win"><path d="M167 102 Q167 90 179 90 H1400 V530 H167 Z"/></clipPath>
+  <g clip-path="url(#win)">
+    <rect x="167" y="90" width="1233" height="440" fill="#000000"/>
+    <!-- Tab: rounded top corners, flared into the toolbar at the bottom left -->
+    <path d="M500 250 Q530 250 530 220 V153 Q530 123 560 123 H1400 V250 Z" fill="#353535"/>
+    <!-- Window buttons -->
+    <circle cx="247" cy="188" r="24" fill="#E5808A"/>
+    <circle cx="328" cy="188" r="24" fill="#F5D044"/>
+    <circle cx="408" cy="188" r="24" fill="#3A8A57"/>
+    <!-- Favicon and tab title -->
+    <svg x="571" y="155" width="67" height="67" viewBox="1598 99 771 773" fill="#155EE7"><path d="M1878.9,871.2c-134-36.4-241.1-141.9-279.5-275.3l78.6-22.6c30.5,106.1,115.7,190,222.3,219L1878.9,871.2z"/><path d="M2089.1,871.2l-21.4-78.9c106.7-29,191.9-113,222.4-219.2l78.6,22.6C2330.3,729.2,2223.2,834.8,2089.1,871.2z"/><path d="M2290.6,399.3c-30-107.3-115.4-192.1-223-221.3l21.4-78.9c135.2,36.7,242.6,143.3,280.3,278.2L2290.6,399.3z"/><path d="M1677.4,399.3l-78.8-22c37.7-134.9,145.1-241.5,280.3-278.2l21.4,78.9C1792.8,207.2,1707.4,292,1677.4,399.3z"/><path d="M1981,316.9c-93.9,0-170,76.1-170,170s76.1,170,170,170s170-76.1,170-170S2074.9,316.9,1981,316.9z M1981,418.7 c-37.6,0-68.3,30.6-68.3,68.3h-50.5c0-65.5,53.3-118.7,118.7-118.7V418.7z"/></svg>
+    <text x="665" y="207" font-family="'Rethink Sans', 'Helvetica Neue', Arial, sans-serif" font-size="46" fill="#FFFFFF">صحيح</text>
+    <!-- Toolbar -->
+    <rect x="167" y="250" width="1233" height="147" fill="#353535"/>
+    <g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M287 325 H235 M259 301 L235 325 L259 349" stroke="#FFFFFF"/>
+      <path d="M365 325 H417 M393 301 L417 325 L393 349" stroke="#9AA0A6"/>
+      <path d="M544.6 316.8 A24 24 0 1 1 528.2 301.8" stroke="#FFFFFF"/>
+    </g>
+    <path d="M541.7 305.4 L531.1 291.2 L525.4 312.4 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Address bar -->
+    <rect x="620" y="268" width="840" height="112" rx="56" fill="#202124"/>
+    <g fill="#9AA0A6">
+      <rect x="684" y="320" width="34" height="27" rx="5"/>
+      <path d="M690 322 V312 A11 11 0 0 1 712 312 V322" fill="none" stroke="#9AA0A6" stroke-width="6"/>
+    </g>
+    <text x="765" y="344" font-family="'Rethink Sans', 'Helvetica Neue', Arial, sans-serif" font-size="52" fill="#FFFFFF">www.saheeh.news</text>
+    <!-- Page -->
+    <rect x="167" y="397" width="1233" height="133" fill="#262626"/>
+    <rect x="167" y="396" width="1233" height="2" fill="#4A4A4A"/>
+  </g>
+</svg>
