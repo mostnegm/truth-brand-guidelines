@@ -215,11 +215,11 @@ const PANEL = "flex w-full min-w-0 items-center justify-center py-10 md:py-40";
 // land on half pixels, which keeps each one to a single crisp pixel column and row.
 function ConstructionDiagram() {
   const box = useRef<HTMLDivElement>(null);
-  const [w, setW] = useState(0);
+  const [pw, setPw] = useState(0); // the panel's width on screen
   useEffect(() => {
     const el = box.current;
     if (!el) return;
-    const ro = new ResizeObserver(() => setW(el.clientWidth));
+    const ro = new ResizeObserver(() => setPw(el.clientWidth));
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
@@ -228,11 +228,17 @@ function ConstructionDiagram() {
   // band repeats the ring's. The first of them carries the angle labels.
   const STEP = RING.outer / RING.inner;
   const RIM = 15; // the angle labels' depth past their circle
-  // px per unit: a 150px ring, the smallest at which the labels clear the ring's arcs, unless the
-  // screen is too narrow for that and the angles around it, as on small phones
-  const s = Math.min(150 / RING.outer, (w / 2 - RIM) / (RING.outer * STEP));
+  // One fixed design, labels and all: a 150px ring (px per unit), the smallest at which the labels
+  // clear the ring's arcs. Where the screen is too narrow, as on phones, the finished drawing is
+  // scaled down as a whole (k), so that the panel, with its 40px above and below, is never taller
+  // than it is wide. It is never cropped top or bottom, only at the sides, where the circles run on
+  // for atmosphere: the design is simply drawn wider or narrower (w, in design px) to fill the panel.
+  const PAD = 80; // the panel's padding above and below on phones (py-10)
+  const s = 150 / RING.outer;
   const labelR = RING.outer * STEP * s; // the first circle past the ring
   const h = Math.ceil(2 * (labelR + RIM)) + 1; // room for the angles
+  const k = pw ? Math.min(1, (pw - PAD) / h) : 1; // the drawing's scale on screen
+  const w = pw / k; // the design's width
   const ix = Math.floor(w / 2) + 0.5;
   const iy = Math.floor(h / 2) + 0.5;
   const X = (u: number) => ix + (u - IRIS.x) * s;
@@ -256,11 +262,11 @@ function ConstructionDiagram() {
     <div className={`${PANEL} overflow-hidden bg-[#f5f9ff]`}>
       {/* The measured box takes the panel's width but never sets it, so the page can always shrink.
           The drawing spills out of it across the panel's padding, and the panel clips it. */}
-      <div ref={box} className="relative w-full min-w-0" style={{ height: h }}>
-        {w > 0 && (
+      <div ref={box} className="relative w-full min-w-0" style={{ height: h * k }}>
+        {pw > 0 && (
           <svg
-            width={w}
-            height={h}
+            width={pw}
+            height={h * k}
             viewBox={`0 0 ${w} ${h}`}
             role="img"
             aria-label="The Saheeh symbol as a wireframe, over the circles of its ring, with axes along the edges of the iris. The inner ring is 80%, the eye 40%, and the iris’s outer and inner circles 30% and 15% of the outer ring’s diameter."
