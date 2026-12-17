@@ -3,6 +3,9 @@ import type { CSSProperties, ReactNode } from "react";
 import saheehRaw from "../../assets/logos/saheeh.svg?raw";
 import masrRaw from "../../assets/logos/saheeh-masr.svg?raw";
 import iraqRaw from "../../assets/logos/saheeh-iraq.svg?raw";
+import saheehEnRaw from "../../assets/logos/saheeh-en.svg?raw";
+import masrEnRaw from "../../assets/logos/saheeh-masr-en.svg?raw";
+import iraqEnRaw from "../../assets/logos/saheeh-iraq-en.svg?raw";
 import { Sub, Subs, bodyText, subheading } from "./Guideline";
 import imgLight from "../../assets/clouds.jpg";
 import imgDark from "../../assets/sunset.jpg";
@@ -14,15 +17,31 @@ import profileIphone from "../../assets/in-use/profile-iphone.png";
 // the mother brand logo, each with its own subsections (color, clear space, size, misuse).
 
 // The logo files are drawn in black with no fills of their own, so each one is placed
-// inline and takes the color of its surroundings (fill="currentColor").
-const inner = (raw: string) => raw.slice(raw.indexOf(">", raw.indexOf("<svg")) + 1, raw.lastIndexOf("</svg>"));
-const ART = { saheeh: inner(saheehRaw), masr: inner(masrRaw), iraq: inner(iraqRaw) };
+// inline and takes the color of its surroundings (fill="currentColor"). The English files color
+// themselves through a style sheet and classes; those are removed, since inline they would override
+// the page's colors (and, being global, reach other drawings on the page too).
+const inner = (raw: string) =>
+  raw
+    .slice(raw.indexOf(">", raw.indexOf("<svg")) + 1, raw.lastIndexOf("</svg>"))
+    .replace(/<style[\s\S]*?<\/style>/g, "")
+    .replace(/\sclass="[^"]*"/g, "");
+const ART = {
+  saheeh: inner(saheehRaw),
+  masr: inner(masrRaw),
+  iraq: inner(iraqRaw),
+  saheehEn: inner(saheehEnRaw),
+  masrEn: inner(masrEnRaw),
+  iraqEn: inner(iraqEnRaw),
+};
 
 // Tight boxes around each drawing, in the files' own units.
 const BOX = {
   saheeh: "30 99 2339 773",
   masr: "30 40 2340 890",
   iraq: "29 87 2465 983",
+  saheehEn: "26 40 3150 889",
+  masrEn: "17 40 2756 889",
+  iraqEn: "19 41 2743 914",
   symbol: "1598 99 771 773", // the symbol, cut from the master logo
 };
 
@@ -231,7 +250,7 @@ function ConstructionDiagram() {
     const exact = q === 15 ? (fromVertical ? offV : offH) : q === 75 ? 90 - (fromVertical ? offH : offV) : q;
     return ((a - q + exact - 90) * Math.PI) / 180;
   };
-  const LABEL = "#9bbbf5"; // tints/700
+  const LABEL = "#c8dafa"; // tints/800
 
   return (
     <div className={`${PANEL} overflow-hidden bg-[#f5f9ff]`}>
@@ -460,6 +479,23 @@ function Group({ title, text, children }: { title: string; text: string; childre
   );
 }
 
+// Arabic and English logos in pairs, one pair per row: Arabic on the right, English on the left, as
+// each reads from its own side. Every logo is the same height: 32px on phones, 56px from tablets up.
+function LanguagePairs({ rows, className }: { rows: { ar: Art; en: Art; name: string }[]; className: string }) {
+  return (
+    <div dir="rtl" className="grid grid-cols-2 gap-4">
+      {rows.flatMap(({ ar, en, name }) => [
+        <div key={ar} className={`flex min-w-0 items-center justify-center px-6 py-10 md:px-8 md:py-14 ${className === ON_BLUE ? "" : SLOT} ${className}`}>
+          <Logo art={ar} label={`${name} logo in Arabic`} className="h-[32px] w-auto md:h-[56px]" />
+        </div>,
+        <div key={en} className={`flex min-w-0 items-center justify-center px-6 py-10 md:px-8 md:py-14 ${className === ON_BLUE ? "" : SLOT} ${className}`}>
+          <Logo art={en} label={`${name} logo in English`} className="h-[32px] w-auto md:h-[56px]" />
+        </div>,
+      ])}
+    </div>
+  );
+}
+
 export default function LogoSection() {
   return (
     <section id="logo" className="border-t border-[rgba(0,0,0,0.1)] px-5 py-8 md:px-8 md:py-8 lg:px-8 lg:pb-[120px]">
@@ -526,6 +562,20 @@ export default function LogoSection() {
             <Sub
               level={4}
               eyebrow="Saheeh country editions"
+              title="In English"
+              text="Each country edition logo also comes in English. The symbol stays the same, and moves to the left of the wordmark, where English text starts. The English logos follow the same rules for color, clear space and misuse."
+            >
+              <LanguagePairs
+                className={EDITION}
+                rows={[
+                  { ar: "masr", en: "masrEn", name: "Saheeh Masr" },
+                  { ar: "iraq", en: "iraqEn", name: "Saheeh Iraq" },
+                ]}
+              />
+            </Sub>
+            <Sub
+              level={4}
+              eyebrow="Saheeh country editions"
               title="Color"
               text="Country edition logos are blue by default. Over dark imagery they are cool-white, and over light imagery they are ink."
             >
@@ -568,6 +618,14 @@ export default function LogoSection() {
               {/* 96px tall on phones (291px wide), 176px from tablets up (533px wide) */}
               <Logo art="saheeh" label="Saheeh mother brand logo" className="h-[96px] w-auto md:h-[176px]" />
             </div>
+            <Sub
+              level={4}
+              eyebrow="Saheeh mother brand"
+              title="In English"
+              text="The mother brand logo also comes in English, with the symbol to the left of the wordmark, where English text starts. Like the Arabic logo, it is always cool-white on Saheeh blue."
+            >
+              <LanguagePairs className={ON_BLUE} rows={[{ ar: "saheeh", en: "saheehEn", name: "Saheeh mother brand" }]} />
+            </Sub>
             <Sub
               level={4}
               eyebrow="Saheeh mother brand"
