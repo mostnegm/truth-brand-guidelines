@@ -38,6 +38,11 @@ const SMALL = { reach: 7, end: 3, stroke: 2, square: 4 };
 
 type Point = [number, number];
 
+// The grid is centred across the width: whatever is left over after the last whole column is
+// split between the left and right edges (rounded down to a whole pixel, so the squares stay crisp).
+const columns = (width: number) => Math.floor((width - DOT) / STEP) + 1;
+const gridLeft = (width: number) => Math.floor((width - ((columns(width) - 1) * STEP + DOT)) / 2);
+
 // Where the reticle appears: [column, on-screen row]. The same sequence on every visit to the
 // page, away from the edges so the brackets stay inside while the grid moves, and never two
 // neighbouring stops in a row.
@@ -114,7 +119,8 @@ function layer(ind: number, nm: string, ks: object, shapes: object[], op: number
 }
 
 function buildAnimation(width: number, height: number) {
-  const cols = Math.floor((width - DOT) / STEP) + 1;
+  const cols = columns(width);
+  const left = gridLeft(width);
   const rows = Math.floor((height - DOT) / STEP) + 1;
   const stops = pickStops(cols, rows);
   const cycle = GAP + SHOW;
@@ -294,8 +300,8 @@ function buildAnimation(width: number, height: number) {
 
   const still = { o: value(100), r: value(0), a: value([0, 0, 0]) };
   const rising = [
-    { t: 0, s: [0, gridY(0), 0], i: { x: 1, y: 1 }, o: { x: 0, y: 0 } },
-    { t: op, s: [0, gridY(op), 0] },
+    { t: 0, s: [left, gridY(0), 0], i: { x: 1, y: 1 }, o: { x: 0, y: 0 } },
+    { t: op, s: [left, gridY(op), 0] },
   ];
   const GRID = 3;
   return {
@@ -340,6 +346,18 @@ export default function Hero() {
   const box = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const stillGrid = useRef<SVGSVGElement>(null);
+  const stillPattern = useRef<SVGPatternElement>(null);
+
+  // Centre the still grid the same way as the animated one, at every width.
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const centre = () => stillPattern.current?.setAttribute("x", String(gridLeft(Math.floor(el.clientWidth))));
+    const resize = new ResizeObserver(centre);
+    resize.observe(el);
+    centre();
+    return () => resize.disconnect();
+  }, []);
 
   useEffect(() => {
     const el = box.current;
@@ -410,7 +428,7 @@ export default function Hero() {
       <div ref={box} className="relative size-full">
         <svg ref={stillGrid} className="absolute inset-0 block size-full">
           <defs>
-            <pattern id="hero-grid" width={STEP} height={STEP} patternUnits="userSpaceOnUse">
+            <pattern ref={stillPattern} id="hero-grid" width={STEP} height={STEP} patternUnits="userSpaceOnUse">
               <rect width={DOT} height={DOT} fill="#155ee7" />
             </pattern>
           </defs>
